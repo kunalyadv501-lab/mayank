@@ -1,0 +1,189 @@
+let gameArea=document.querySelector(".gameArea")
+let player=document.querySelector(".playerCar")
+
+let score=0
+let coins=0
+let speed=6
+let lane=1
+
+let lanes=[20,160,300]
+
+function startGame(){
+
+document.getElementById("menu").style.display="none"
+
+createEnemy()
+createCoin()
+
+gameLoop()
+
+}
+
+function createEnemy(){
+
+let enemy=document.createElement("img")
+
+enemy.src="images/enemy1.png"
+
+enemy.classList.add("enemy")
+
+enemy.style.left=lanes[Math.floor(Math.random()*3)]+"px"
+
+gameArea.appendChild(enemy)
+
+}
+
+function createCoin(){
+
+let coin=document.createElement("img")
+
+coin.src="images/coin.png"
+
+coin.classList.add("coin")
+
+coin.style.left=lanes[Math.floor(Math.random()*3)]+"px"
+
+gameArea.appendChild(coin)
+
+}
+
+function moveObjects(){
+
+document.querySelectorAll(".enemy").forEach(e=>{
+
+let top=e.offsetTop
+
+top+=speed
+
+e.style.top=top+"px"
+
+if(top>window.innerHeight){
+
+e.remove()
+
+createEnemy()
+
+score+=10
+
+}
+
+if(collide(player,e)){
+
+alert("Game Over! Score:"+score)
+
+location.reload()
+
+}
+
+})
+
+document.querySelectorAll(".coin").forEach(c=>{
+
+let top=c.offsetTop
+
+top+=speed
+
+c.style.top=top+"px"
+
+if(top>window.innerHeight){
+
+c.remove()
+
+createCoin()
+
+}
+
+if(collide(player,c)){
+
+coins++
+
+c.remove()
+
+createCoin()
+
+}
+
+})
+
+}
+
+function collide(a,b){
+
+let aRect=a.getBoundingClientRect()
+let bRect=b.getBoundingClientRect()
+
+return !(
+
+aRect.bottom<bRect.top ||
+aRect.top>bRect.bottom ||
+aRect.right<bRect.left ||
+aRect.left>bRect.right
+
+)
+
+}
+
+function gameLoop(){
+
+moveObjects()
+
+score++
+
+document.querySelector(".score").innerHTML="Score:"+score
+document.querySelector(".coins").innerHTML="Coins:"+coins
+
+requestAnimationFrame(gameLoop)
+
+}
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="ArrowLeft"){
+
+lane--
+
+if(lane<0) lane=0
+
+player.style.left=lanes[lane]+"px"
+
+}
+
+if(e.key==="ArrowRight"){
+
+lane++
+
+if(lane>2) lane=2
+
+player.style.left=lanes[lane]+"px"
+
+}
+
+})
+
+document.getElementById("left").onclick=()=>{
+
+lane--
+if(lane<0) lane=0
+
+player.style.left=lanes[lane]+"px"
+
+}
+
+document.getElementById("right").onclick=()=>{
+
+lane++
+if(lane>2) lane=2
+
+player.style.left=lanes[lane]+"px"
+
+}
+
+document.getElementById("nitro").onclick=()=>{
+
+speed=12
+
+setTimeout(()=>{
+speed=6
+},2000)
+
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kunal Racing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="menu">
+<h1>Kunal Racing</h1>
+<button onclick="startGame()">Start Game</button>
+</div>
+
+<div class="gameArea">
+
+<div class="road"></div>
+
+<img src="images/player.png" class="playerCar">
+
+<div class="score">Score: 0</div>
+
+<div class="coins">Coins: 0</div>
+
+</div>
+
+<div class="controls">
+<button id="left">⬅</button>
+<button id="nitro">⚡</button>
+<button id="right">➡</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
